@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - SWIFT INTERNATIONAL LOGISTICS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar admin-navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span><a href="/" style="color: inherit; text-decoration: none;">SWIFT ADMIN</a></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Back to Home</a></li>
+                <li><a href="#" class="nav-link" onclick="loadDashboard(); return false;">Dashboard</a></li>
+                <li><a href="#" class="nav-link" onclick="loadShipments(); return false;">Shipments</a></li>
+                <li><a href="#" class="nav-link" onclick="loadMessages(); return false;">Messages</a></li>
+                <li><a href="#" class="nav-link" onclick="loadSettings(); return false;">Settings</a></li>
+                <li><a href="#" class="nav-link" onclick="logout(); return false;">Logout</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal active">
+        <div class="modal-content login-form">
+            <h2>Admin Login</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="adminUsername" required placeholder="Enter admin username" />
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="adminPassword" required placeholder="Enter admin password" />
+                </div>
+                <p style="font-size: 12px; color: #666; margin: 10px 0;">
+                    Demo: username: admin | password: admin
+                </p>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <button type="button" class="btn btn-secondary" onclick="createAdminAccount()">Create Admin Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Admin Dashboard -->
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <!-- Dashboard -->
+        <section id="dashboardSection" class="admin-section active">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-boxes"></i>
+                    <h3>Total Shipments</h3>
+                    <p class="stat-value" id="totalShipments">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Pending</h3>
+                    <p class="stat-value" id="pendingShipments">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>In Transit</h3>
+                    <p class="stat-value" id="transitShipments">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Delivered</h3>
+                    <p class="stat-value" id="deliveredShipments">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-pause-circle"></i>
+                    <h3>On Hold</h3>
+                    <p class="stat-value" id="holdShipments">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-passport"></i>
+                    <h3>Customs</h3>
+                    <p class="stat-value" id="customsShipments">0</p>
+                </div>
+            </div>
+
+            <div class="recent-shipments">
+                <h3>Recent Shipments</h3>
+                <table id="recentShipmentsTable" class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Tracking #</th>
+                            <th>Sender</th>
+                            <th>Receiver</th>
+                            <th>Status</th>
+                            <th>Location</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Shipments Management -->
+        <section id="shipmentsSection" class="admin-section">
+            <h2>Manage Shipments</h2>
+            
+            <div class="filters">
+                <input type="text" id="searchShipment" placeholder="Search by tracking number..." />
+                <select id="filterStatus">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="in_transit">In Transit</option>
+                    <option value="delivered">Delivered</option>
+                    <option value="on_hold">On Hold</option>
+                    <option value="customs_clearance">Customs</option>
+                </select>
+                <button class="btn btn-primary" onclick="filterShipments()">Filter</button>
+            </div>
+
+            <table id="shipmentsTable" class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Tracking #</th>
+                        <th>Sender</th>
+                        <th>Receiver</th>
+                        <th>Weight</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                        <th>Created</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- Shipment Details Modal -->
+        <div id="shipmentModal" class="modal">
+            <div class="modal-content shipment-modal">
+                <span class="close" onclick="closeShipmentModal()">&times;</span>
+                <h2>Update Shipment Status</h2>
+                
+                <div class="modal-body">
+                    <div class="shipment-info">
+                        <p><strong>Tracking:</strong> <span id="modalTrackingNum"></span></p>
+                        <p><strong>Current Status:</strong> <span id="modalStatus"></span></p>
+                    </div>
+
+                    <form id="updateStatusForm">
+                        <div class="form-group">
+                            <label>New Status *</label>
+                            <select id="newStatus" required>
+                                <option value="">Select Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="in_transit">In Transit</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="on_hold">On Hold</option>
+                                <option value="customs_clearance">Customs Clearance</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Current Location</label>
+                            <input type="text" id="newLocation" placeholder="e.g., New York, USA" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Notes</label>
+                            <textarea id="statusNotes" placeholder="Add any notes about this status change..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Update Status</button>
+                            <button type="button" class="btn btn-secondary" onclick="closeShipmentModal()">Close</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Management -->
+        <section id="messagesSection" class="admin-section">
+            <h2>Customer Messages</h2>
+            
+            <div class="messages-container">
+                <table id="messagesTable" class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>From</th>
+                            <th>Shipment #</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div id="messageDetailModal" class="modal">
+                <div class="modal-content message-modal">
+                    <span class="close" onclick="closeMessageModal()">&times;</span>
+                    <h2>Chat Conversation</h2>
+                    <div class="message-thread" id="messageThread"></div>
+                    <div class="message-input">
+                        <input type="text" id="adminReplyMessage" placeholder="Type your response..." />
+                        <button onclick="sendAdminReply()" class="btn btn-primary">Send Reply</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings -->
+        <section id="settingsSection" class="admin-section">
+            <h2>Settings</h2>
+            
+            <div class="settings-container">
+                <div class="settings-section">
+                    <h3>Create New Admin Account</h3>
+                    <form id="createAdminForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Username</label>
+                                <input type="text" id="newAdminUsername" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="newAdminEmail" required />
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="newAdminName" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="newAdminPassword" required />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Create Admin Account</button>
+                    </form>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Chatbot Configuration</h3>
+                    <p>The chatbot provides automatic responses to common inquiries.</p>
+                    <button class="btn btn-secondary" onclick="configureChatbot()">Configure Chatbot</button>
+                </div>
+
+                <div class="settings-section">
+                    <h3>System Information</h3>
+                    <div class="info-item">
+                        <span>Current Admin:</span>
+                        <span id="currentAdmin">Not logged in</span>
+                    </div>
+                    <div class="info-item">
+                        <span>System Version:</span>
+                        <span>1.0.0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 SWIFT INTERNATIONAL LOGISTICS Admin Panel</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

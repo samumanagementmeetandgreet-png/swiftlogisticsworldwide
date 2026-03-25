@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Shipment - SWIFT INTERNATIONAL LOGISTICS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span><a href="/" style="color: inherit; text-decoration: none;">SWIFT</a></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link">Home</a></li>
+                <li><a href="/tracking" class="nav-link active">Track Package</a></li>
+                <li><a href="/#services" class="nav-link">Services</a></li>
+                <li><a href="/#shipment-form" class="nav-link">Create Shipment</a></li>
+                <li><a href="/admin" class="nav-link admin-link">Admin</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Tracking Search -->
+        <section class="tracking-search">
+            <h1>Track Your Shipment</h1>
+            <div class="search-box">
+                <input type="text" id="searchTracking" placeholder="Enter Tracking Number (SWIFT-XXXX...)" />
+                <button onclick="searchShipment()" class="btn btn-primary">Search</button>
+            </div>
+        </section>
+
+        <!-- Shipment Details -->
+        <section id="shipmentDetails" class="shipment-details-section" style="display: none;">
+            <div class="details-header">
+                <h2>Shipment Details</h2>
+                <button onclick="loadTrackingPage()" class="btn btn-secondary">New Search</button>
+            </div>
+
+            <div class="shipment-info-grid">
+                <!-- Sender Info -->
+                <div class="info-card">
+                    <h3><i class="fas fa-user-tie"></i> Sender Information</h3>
+                    <div class="info-item">
+                        <span class="label">Full Name:</span>
+                        <span class="value" id="senderName"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Email:</span>
+                        <span class="value" id="senderEmail"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Phone:</span>
+                        <span class="value" id="senderPhone"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Address:</span>
+                        <span class="value" id="senderAddress"></span>
+                    </div>
+                </div>
+
+                <!-- Receiver Info -->
+                <div class="info-card">
+                    <h3><i class="fas fa-user"></i> Receiver Information</h3>
+                    <div class="info-item">
+                        <span class="label">Full Name:</span>
+                        <span class="value" id="receiverName"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Email:</span>
+                        <span class="value" id="receiverEmail"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Phone:</span>
+                        <span class="value" id="receiverPhone"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Address:</span>
+                        <span class="value" id="receiverAddress"></span>
+                    </div>
+                </div>
+
+                <!-- Package Info -->
+                <div class="info-card">
+                    <h3><i class="fas fa-box"></i> Package Information</h3>
+                    <div class="info-item">
+                        <span class="label">Tracking Number:</span>
+                        <span class="value" id="trackingNum"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Weight:</span>
+                        <span class="value" id="packageWeight"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Description:</span>
+                        <span class="value" id="packageDesc"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Status:</span>
+                        <span class="value status-badge" id="packageStatus"></span>
+                    </div>
+                </div>
+
+                <!-- Delivery Info -->
+                <div class="info-card">
+                    <h3><i class="fas fa-calendar"></i> Delivery Information</h3>
+                    <div class="info-item">
+                        <span class="label">Created:</span>
+                        <span class="value" id="createdDate"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Last Updated:</span>
+                        <span class="value" id="updatedDate"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Current Location:</span>
+                        <span class="value" id="currentLocation"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Preferred Delivery:</span>
+                        <span class="value" id="deliveryDays"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Proof of Delivery -->
+            <div class="proof-section" id="proofSection" style="display: none;">
+                <h3><i class="fas fa-file-alt"></i> Proof of Delivery</h3>
+                <div class="proof-content">
+                    <p id="proofFileName"></p>
+                    <a id="proofLink" href="#" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-download"></i> Download Proof
+                    </a>
+                </div>
+            </div>
+
+            <!-- Tracking Timeline -->
+            <div class="timeline-section">
+                <h3><i class="fas fa-route"></i> Shipment Timeline</h3>
+                <div class="timeline" id="timeline"></div>
+            </div>
+
+            <!-- Shipment Controls (only shown during processing) -->
+            <div class="shipment-controls-section" id="controlsSection" style="display: none;">
+                <h3><i class="fas fa-sliders-h"></i> Shipment Status Control</h3>
+                <div class="controls">
+                    <button class="btn btn-warning" onclick="holdShipment()" id="holdBtn">
+                        <i class="fas fa-pause"></i> Hold Shipment
+                    </button>
+                    <button class="btn btn-success" onclick="releaseShipment()" id="releaseBtn" style="display: none;">
+                        <i class="fas fa-play"></i> Release Hold
+                    </button>
+                    <button class="btn btn-info" onclick="moveToCustoms()" id="customsBtn">
+                        <i class="fas fa-passport"></i> Move to Customs
+                    </button>
+                    <button class="btn btn-primary" onclick="markAsDelivered()" id="deliveredBtn">
+                        <i class="fas fa-check-circle"></i> Mark Delivered
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Chat -->
+            <div class="chat-section">
+                <h3><i class="fas fa-comments"></i> Customer Support Chat</h3>
+                <div class="chat-box">
+                    <div class="messages" id="supportMessages"></div>
+                    <div class="message-input">
+                        <input type="text" id="supportMessage" placeholder="Ask a question about your shipment..." />
+                        <button onclick="sendSupportMessage()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Chat Widget -->
+    <div id="chatWidget" class="chat-widget">
+        <div class="chat-header" onclick="toggleChat()">
+            <span>Live Chat Support</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div id="chatContainer" class="chat-container" style="display: none;">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type your message..." />
+                <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 SWIFT INTERNATIONAL LOGISTICS. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/tracking.js"></script>
+</body>
+</html>

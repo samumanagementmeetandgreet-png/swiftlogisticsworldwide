@@ -1,0 +1,31 @@
+/*
+  for = "/"
+  to = "/index.html"
+  status = 200
+
+/*
+  for = "/css/*"
+  from = "/css/*"
+
+/*
+  for = "/js/*"
+  from = "/js/*"
+
+/*
+  for = "/public/*"
+  from = "/public/*"
+
+/track*
+  for = "/track*"
+  to = "/tracking.html"
+  status = 200
+
+/chat*
+  for = "/chat*"
+  to = "/chat.html"
+  status = 200
+
+/admin*
+  for = "/admin*"
+  to = "/admin.html"
+  status = 200

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SWIFT INTERNATIONAL LOGISTICS - Premium Delivery Services</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                <span><a href="/" style="color: inherit; text-decoration: none;">SWIFT</a></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link active" data-i18n="nav.home">Home</a></li>
+                <li><a href="/#services" class="nav-link" data-i18n="nav.services">Services</a></li>
+                <li><a href="/#shipment-form" class="nav-link" data-i18n="nav.createShipment">Create Shipment</a></li>
+                <li><a href="/tracking" class="nav-link" data-i18n="nav.trackPackage">Track Package</a></li>
+                <li><a href="/chat" class="nav-link" data-i18n="nav.chatSupport">Chat Support</a></li>
+                <li><a href="/admin" class="nav-link admin-link" data-i18n="nav.admin">Admin</a></li>
+                <li><a href="/#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+                <li>
+                    <div class="language-selector">
+                        <select id="languageSelect" onchange="languageManager.setLanguage(this.value)">
+                            <option value="en">English</option>
+                            <option value="es">Español</option>
+                            <option value="fr">Français</option>
+                            <option value="de">Deutsch</option>
+                            <option value="zh">中文</option>
+                            <option value="ar">العربية</option>
+                        </select>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Background and Team Image -->
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <!-- Team & Transportation SVG -->
+        <svg class="hero-team-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+            <defs>
+                <filter id="heroShadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.3"/>
+                </filter>
+            </defs>
+            <!-- Delivery Truck -->
+            <g filter="url(#heroShadow)">
+                <rect x="50" y="320" width="180" height="100" rx="10" fill="#d4af37" opacity="0.9"/>
+                <rect x="220" y="310" width="80" height="70" rx="8" fill="#b8941f"/>
+                <rect x="228" y="320" width="35" height="35" rx="4" fill="#87ceeb" opacity="0.7"/>
+                <circle cx="90" cy="430" r="18" fill="#333333"/>
+                <circle cx="90" cy="430" r="12" fill="#555555"/>
+                <circle cx="270" cy="430" r="18" fill="#333333"/>
+                <circle cx="270" cy="430" r="12" fill="#555555"/>
+                <circle cx="210" cy="360" r="6" fill="#888"/>
+            </g>
+            <!-- Delivery Van -->
+            <g filter="url(#heroShadow)" transform="translate(400, 30)">
+                <rect x="50" y="320" width="150" height="90" rx="8" fill="#d4af37" opacity="0.85"/>
+                <rect x="190" y="315" width="70" height="65" rx="6" fill="#b8941f"/>
+                <rect x="197" y="322" width="30" height="30" rx="3" fill="#87ceeb" opacity="0.7"/>
+                <circle cx="85" cy="420" r="16" fill="#333333"/>
+                <circle cx="85" cy="420" r="10" fill="#555555"/>
+                <circle cx="235" cy="420" r="16" fill="#333333"/>
+                <circle cx="235" cy="420" r="10" fill="#555555"/>
+            </g>
+            <!-- Delivery Scooter -->
+            <g filter="url(#heroShadow)" transform="translate(750, 60)">
+                <ellipse cx="80" cy="390" rx="35" ry="12" fill="#333"/>
+                <circle cx="50" cy="400" r="14" fill="#333333"/>
+                <circle cx="50" cy="400" r="9" fill="#666666"/>
+                <circle cx="110" cy="400" r="14" fill="#333333"/>
+                <circle cx="110" cy="400" r="9" fill="#666666"/>
+                <rect x="45" y="340" width="70" height="50" rx="8" fill="#d4af37" opacity="0.9"/>
+                <line x1="80" y1="340" x2="80" y2="310" stroke="#b8941f" stroke-width="4"/>
+                <line x1="60" y1="315" x2="100" y2="315" stroke="#b8941f" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <!-- Team Member 1: Manager -->
+            <g filter="url(#heroShadow)">
+                <circle cx="150" cy="180" r="28" fill="#d9a574"/>
+                <ellipse cx="150" cy="160" rx="32" ry="30" fill="#8b6f47"/>
+                <rect x="130" y="215" width="40" height="80" rx="6" fill="#1a3a52"/>
+                <rect x="100" y="225" width="30" height="15" rx="8" fill="#d9a574"/>
+                <rect x="170" y="225" width="30" height="15" rx="8" fill="#d9a574"/>
+                <rect x="135" y="300" width="12" height="50" fill="#2a2a2a"/>
+                <rect x="153" y="300" width="12" height="50" fill="#2a2a2a"/>
+                <ellipse cx="141" cy="355" rx="8" ry="6" fill="#333"/>
+                <ellipse cx="159" cy="355" rx="8" ry="6" fill="#333"/>
+                <rect x="140" y="235" width="20" height="25" rx="2" fill="#d4af37"/>
+            </g>
+            <!-- Team Member 2: Logistics Officer -->
+            <g filter="url(#heroShadow)">
+                <circle cx="600" cy="160" r="30" fill="#daa07d"/>
+                <path d="M 570 160 Q 600 130 630 160" fill="#7a5c3d"/>
+                <ellipse cx="600" cy="150" rx="35" ry="28" fill="#8b6f47"/>
+                <rect x="575" y="200" width="45" height="85" rx="6" fill="#2d5016"/>
+                <rect x="540" y="210" width="35" height="16" rx="8" fill="#daa07d"/>
+                <rect x="620" y="210" width="35" height="16" rx="8" fill="#daa07d"/>
+                <rect x="585" y="290" width="13" height="55" fill="#2a2a2a"/>
+                <rect x="602" y="290" width="13" height="55" fill="#2a2a2a"/>
+                <ellipse cx="591" cy="350" rx="9" ry="7" fill="#333"/>
+                <ellipse cx="608" cy="350" rx="9" ry="7" fill="#333"/>
+                <rect x="615" y="220" width="35" height="50" rx="3" fill="#d4af37" opacity="0.9"/>
+                <line x1="620" y1="235" x2="650" y2="235" stroke="#333" stroke-width="1"/>
+                <line x1="620" y1="245" x2="650" y2="245" stroke="#333" stroke-width="1"/>
+                <line x1="620" y1="255" x2="645" y2="255" stroke="#333" stroke-width="1"/>
+            </g>
+            <!-- Team Member 3: Driver -->
+            <g filter="url(#heroShadow)">
+                <circle cx="1050" cy="175" r="28" fill="#c9956f"/>
+                <ellipse cx="1050" cy="155" rx="35" ry="32" fill="#7a5c3d"/>
+                <rect x="1020" y="145" width="60" height="18" rx="4" fill="#333333" opacity="0.8"/>
+                <rect x="1030" y="210" width="40" height="80" rx="6" fill="#c41e3a"/>
+                <rect x="1000" y="220" width="30" height="15" rx="8" fill="#c9956f"/>
+                <rect x="1070" y="220" width="30" height="15" rx="8" fill="#c9956f"/>
+                <rect x="1035" y="295" width="12" height="50" fill="#2a2a2a"/>
+                <rect x="1053" y="295" width="12" height="50" fill="#2a2a2a"/>
+                <ellipse cx="1041" cy="350" rx="8" ry="6" fill="#333"/>
+                <ellipse cx="1059" cy="350" rx="8" ry="6" fill="#333"/>
+                <rect x="1065" y="200" width="25" height="30" rx="2" fill="#d4af37" opacity="0.9"/>
+                <line x1="1078" y1="205" x2="1078" y2="225" stroke="#b8941f" stroke-width="1" opacity="0.6"/>
+            </g>
+        </svg>
+        <div class="hero-content">
+            <h1>SWIFT INTERNATIONAL LOGISTICS</h1>
+            <p>Fast, Reliable, and Secure Global Delivery Solutions</p>
+            <button class="btn btn-primary" onclick="document.getElementById('shipment-form').scrollIntoView()">
+                Create Shipment
+            </button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>Land Transport</h3>
+                    <p>Fast and reliable ground delivery across all regions</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-plane"></i>
+                    <h3>Air Freight</h3>
+                    <p>Express international shipping with rapid delivery</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-ship"></i>
+                    <h3>Maritime Shipping</h3>
+                    <p>Cost-effective ocean freight solutions</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-box"></i>
+                    <h3>Packaging</h3>
+                    <p>Professional packaging and secure handling</p>
+                </div>
+                <div class="fas fa-binoculars service-card">
+                    <i class="fas fa-binoculars"></i>
+                    <h3>Real-Time Tracking</h3>
+                    <p>24/7 GPS tracking and live updates</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-headset"></i>
+                    <h3>Customer Support</h3>
+                    <p>Round-the-clock support and assistance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shipment Creation Form -->
+    <section id="shipment-form" class="shipment-section">
+        <div class="container">
+            <h2>Create New Shipment</h2>
+            
+            <!-- Admin Login Required Message -->
+            <div id="adminLoginRequired" class="admin-login-required" style="display: none; text-align: center; padding: 40px; background: linear-gradient(135deg, #f0f4ff 0%, #e8efff 100%); border-radius: 12px; border-left: 4px solid #0066ff;">
+                <i class="fas fa-lock" style="font-size: 48px; color: #0066ff; margin-bottom: 20px;"></i>
+                <h3 style="color: #0066ff; margin: 20px 0;">Admin Access Required</h3>
+                <p style="color: #666; margin: 10px 0; font-size: 16px;">Only authorized administrators can create shipments.</p>
+                <button class="btn btn-primary" onclick="window.location.href='/admin'" style="margin-top: 20px;">
+                    <i class="fas fa-sign-in-alt"></i> Go to Admin Panel
+                </button>
+            </div>
+
+            <div id="shipmentFormContainer" class="form-container">
+                <form id="createShipmentForm" class="shipment-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sender Full Name *</label>
+                            <input type="text" id="sender_name" required placeholder="Enter sender's full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Sender Email</label>
+                            <input type="email" id="sender_email" placeholder="sender@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Sender Phone</label>
+                            <input type="tel" id="sender_phone" placeholder="Phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Sender Address *</label>
+                            <textarea id="sender_address" required placeholder="Full address"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-divider">Receiver Information</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Receiver Full Name *</label>
+                            <input type="text" id="receiver_name" required placeholder="Enter receiver's full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Receiver Email</label>
+                            <input type="email" id="receiver_email" placeholder="receiver@example.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Receiver Phone</label>
+                            <input type="tel" id="receiver_phone" placeholder="Phone number">
+                        </div>
+                        <div class="form-group">
+                            <label>Receiver Address *</label>
+                            <textarea id="receiver_address" required placeholder="Full address"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-divider">Package Information</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Package Weight (kg)</label>
+                            <input type="number" id="package_weight" placeholder="0.5" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Delivery Days</label>
+                            <select id="preferred_delivery_days">
+                                <option value="">Select delivery speed</option>
+                                <option value="1">Express (1 day)</option>
+                                <option value="3">Fast (3 days)</option>
+                                <option value="7">Standard (7 days)</option>
+                                <option value="14">Economy (14 days)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>Package Description</label>
+                            <textarea id="package_description" placeholder="Describe your package contents"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-divider">Proof of Package (Optional)</div>
+
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label>Upload Proof of Package Image/Document</label>
+                            <div class="file-upload-area">
+                                <input type="file" id="proof_file" accept="image/*,.pdf" style="display: none;">
+                                <div class="file-upload-box">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <p>Click to upload or drag and drop</p>
+                                    <span>PNG, JPG, PDF up to 10MB</span>
+                                </div>
+                                <div id="proof_file_name" style="margin-top: 10px; font-size: 14px; color: #0066ff; display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Create Shipment</button>
+                        <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    </div>
+                </form>
+
+                <div id="successMessage" class="success-message" style="display: none;">
+                    <h3>✓ Shipment Created Successfully!</h3>
+                    <p id="trackingNumber"></p>
+                    <p>You can now track your shipment using the tracking number above.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Track Section -->
+    <section id="tracking" class="quick-track">
+        <div class="container">
+            <h2>Quick Track Your Shipment</h2>
+            <div class="track-form">
+                <input type="text" id="quickTrackingNumber" placeholder="Enter tracking number (SWIFT-XXXXXXXX...)" />
+                <button class="btn btn-primary" onclick="quickTrack()">Track Now</button>
+            </div>
+            <div id="quickTrackResult" class="track-result"></div>
+        </div>
+    </section>
+
+    <!-- Live Chat Widget -->
+    <div id="chatWidget" class="chat-widget">
+        <div class="chat-header" onclick="toggleChat()">
+            <span>Live Chat Support</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+        <div id="chatContainer" class="chat-container" style="display: none;">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type your message..." />
+                <button onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SWIFT INTERNATIONAL LOGISTICS</h3>
+                    <p>Your trusted partner in global logistics</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#tracking">Track</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Us</h4>
+                    <p>📞 +1 (555) 123-4567</p>
+                    <p>📧 support@swiftlogistics.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SWIFT INTERNATIONAL LOGISTICS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="js/translations.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
